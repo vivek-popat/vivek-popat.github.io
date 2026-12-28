@@ -1,0 +1,269 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #FFFFFF;
+  --surface: #F5F5F7;
+  --surface-strong: #ECECEF;
+  --surface-hover: #EFEFF2;
+  --border: rgba(17, 17, 19, 0.08);
+  --border-strong: rgba(17, 17, 19, 0.14);
+  --text-primary: #111113;
+  --text-secondary: #525965;
+  --text-tertiary: #666E7C;
+  --accent: #2563EB;
+  --accent-hover: #1D4ED8;
+  --accent-soft: #EFF6FF;
+  --accent-soft-text: #1D4ED8;
+  --dock-bg: rgba(255, 255, 255, 0.82);
+  --dock-border: rgba(17, 17, 19, 0.1);
+  --dock-shadow: 0 12px 36px -8px rgba(17, 17, 19, 0.14), 0 2px 10px -2px rgba(17, 17, 19, 0.06);
+  --tile-shadow: 0 4px 14px -4px rgba(17, 17, 19, 0.08), 0 1px 3px rgba(17, 17, 19, 0.05);
+  --code-bg: #141417;
+  --code-bar: #1D1D22;
+  --code-border: rgba(255, 255, 255, 0.08);
+  --presence: #16A34A;
+  --presence-ring: #FFFFFF;
+
+  /* Pastel chip tokens — light mode */
+  --chip-mint-bg: #E5F6EE;
+  --chip-mint-text: #145E41;
+  --chip-peach-bg: #FDECE2;
+  --chip-peach-text: #8A3F16;
+  --chip-lavender-bg: #EFEAFE;
+  --chip-lavender-text: #4D3099;
+  --chip-yellow-bg: #FCF4D6;
+  --chip-yellow-text: #7A5406;
+  --chip-blue-bg: #E6F0FE;
+  --chip-blue-text: #1B4B9F;
+  --chip-pink-bg: #FCE9F1;
+  --chip-pink-text: #8E2855;
+}
+
+.dark {
+  --bg: #0A0A0B;
+  --surface: #17171A;
+  --surface-strong: #222226;
+  --surface-hover: #1E1E22;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text-primary: #F5F5F7;
+  --text-secondary: #A1A1AA;
+  --text-tertiary: #8E8E98;
+  --accent: #3B82F6;
+  --accent-hover: #60A5FA;
+  --accent-soft: rgba(59, 130, 246, 0.16);
+  --accent-soft-text: #93C5FD;
+  --dock-bg: rgba(23, 23, 26, 0.82);
+  --dock-border: rgba(255, 255, 255, 0.12);
+  --dock-shadow: 0 18px 44px -10px rgba(0, 0, 0, 0.68), 0 2px 12px rgba(0, 0, 0, 0.45);
+  --tile-shadow: 0 4px 16px -4px rgba(0, 0, 0, 0.45);
+  --code-bg: #111114;
+  --code-bar: #19191E;
+  --code-border: rgba(255, 255, 255, 0.09);
+  --presence: #22C55E;
+  --presence-ring: #0A0A0B;
+
+  /* Pastel chip tokens — dark mode (deep muted hues with crisp light text) */
+  --chip-mint-bg: #122B22;
+  --chip-mint-text: #86E3BA;
+  --chip-peach-bg: #322017;
+  --chip-peach-text: #F9BE96;
+  --chip-lavender-bg: #231D3A;
+  --chip-lavender-text: #C9BAFA;
+  --chip-yellow-bg: #2F2710;
+  --chip-yellow-text: #F5DC87;
+  --chip-blue-bg: #152540;
+  --chip-blue-text: #99C2FF;
+  --chip-pink-bg: #341827;
+  --chip-pink-text: #F7A8CB;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-bottom: 8rem;
+    background-color: var(--bg);
+    color: var(--text-primary);
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text-primary);
+    overflow-x: clip;
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  .dark body {
+    letter-spacing: 0.005em;
+  }
+
+  ::selection {
+    background-color: var(--accent-soft);
+    color: var(--accent-soft-text);
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Marquee edge fade mask */
+.marquee-mask {
+  mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+}
+
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.marquee-track-left {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-left 36s linear infinite;
+}
+
+.marquee-track-right {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-right 40s linear infinite;
+}
+
+.marquee-row:hover .marquee-track-left,
+.marquee-row:hover .marquee-track-right,
+.marquee-row:focus-within .marquee-track-left,
+.marquee-row:focus-within .marquee-track-right {
+  animation-play-state: paused;
+}
+
+/* Subtle load entrance for hero */
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-enter {
+  opacity: 0;
+  animation: hero-rise 620ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.hero-enter-delay-1 {
+  animation-delay: 60ms;
+}
+.hero-enter-delay-2 {
+  animation-delay: 130ms;
+}
+.hero-enter-delay-3 {
+  animation-delay: 200ms;
+}
+.hero-enter-delay-4 {
+  animation-delay: 270ms;
+}
+
+/* Gentle scroll-triggered reveal */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition: opacity 560ms cubic-bezier(0.16, 1, 0.3, 1), transform 560ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Respect reduced motion completely */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .marquee-track-left,
+  .marquee-track-right {
+    animation: none !important;
+    transform: none !important;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: auto;
+  }
+
+  .marquee-duplicate {
+    display: none;
+  }
+
+  .marquee-mask {
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  .hero-enter,
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Subtle chip color helper classes */
+.chip-mint {
+  background-color: var(--chip-mint-bg);
+  color: var(--chip-mint-text);
+}
+.chip-peach {
+  background-color: var(--chip-peach-bg);
+  color: var(--chip-peach-text);
+}
+.chip-lavender {
+  background-color: var(--chip-lavender-bg);
+  color: var(--chip-lavender-text);
+}
+.chip-yellow {
+  background-color: var(--chip-yellow-bg);
+  color: var(--chip-yellow-text);
+}
+.chip-blue {
+  background-color: var(--chip-blue-bg);
+  color: var(--chip-blue-text);
+}
+.chip-pink {
+  background-color: var(--chip-pink-bg);
+  color: var(--chip-pink-text);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
